@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Letter Feedback Slip</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <style>
+    :root {
+      --bg: #231815;
+      --card: #F5EFC6;
+      --ink: #231815;
+      --muted: #4A2E27;
+      --accent: #4D0E12;
+      --accent-hover: #36090C;
+      --accent-soft: rgba(77, 14, 18, 0.12);
+      --border: #A5BCD6;
+      --stamp: #4D0E12;
+      --cream: #F5EFC6;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+
+    .deck-wrap {
+      width: 100%;
+      max-width: 500px;
+    }
+
+    .progress-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--cream);
+      margin-bottom: 10px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .progress-track {
+      height: 8px;
+      background: rgba(245, 239, 198, 0.18);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--border);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .card {
+      position: relative;
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 24px;
+      padding: 36px 28px 28px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+    }
+
+    .postage {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 58px;
+      height: 68px;
+      border: 2px dashed var(--stamp);
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--stamp);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      transform: rotate(6deg);
+      opacity: 0.85;
+      background: var(--accent-soft);
+      pointer-events: none;
+    }
+
+    .postage span { font-size: 20px; margin-bottom: 2px; }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--stamp);
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      line-height: 1.15;
+      margin-bottom: 22px;
+      padding-right: 68px;
+      color: var(--ink);
+    }
+
+    .step { display: none; animation: fadeIn 0.25s ease; }
+    .step.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .q-label {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.35;
+      margin-bottom: 16px;
+      color: var(--ink);
+    }
+
+    input[type="text"], textarea {
+      width: 100%;
+      padding: 13px 15px;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      background: #FFFDF7;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input[type="text"]:focus, textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .btn-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .choice-btn {
+      flex: 1;
+      min-width: 110px;
+      padding: 12px 16px;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      background: #FFFDF7;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.18s ease;
+    }
+
+    .btn-row .choice-btn {
+      text-align: center;
+    }
+
+    .choice-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .choice-btn.selected {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--cream);
+    }
+
+    .stars {
+      display: flex;
+      gap: 8px;
+      margin: 8px 0 4px;
+    }
+
+    .star-btn {
+      font-size: 32px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #D8CFC2;
+      transition: transform 0.15s, color 0.15s;
+      padding: 0;
+    }
+
+    .star-btn.active { color: var(--stamp); transform: scale(1.1); }
+
+    .reaction {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      color: var(--stamp);
+      font-size: 14px;
+      font-weight: 600;
+      display: none;
+    }
+
+    .reaction.show { display: block; }
+
+    .name-warning {
+      margin-top: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--stamp);
+      display: none;
+    }
+
+    .nav-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 26px;
+      padding-top: 18px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .nav-btn {
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 2px solid var(--border);
+      background: transparent;
+      color: var(--ink);
+      transition: all 0.2s;
+    }
+
+    .nav-btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--cream);
+    }
+
+    .nav-btn.primary:hover { background: var(--accent-hover); }
+    .nav-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(35, 24, 21, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 20;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 24px;
+      max-width: 400px;
+      width: 100%;
+      padding: 32px 26px;
+      text-align: center;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .modal h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      color: var(--stamp);
+      margin-bottom: 10px;
+    }
+
+    .modal p {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+
+    .status-note {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 10px;
+      min-height: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="deck-wrap">
+    <div class="progress-row">
+      <span id="stepCounter">Card 1 of 6</span>
+      <span>VOL. 2026 &rarr; 2027</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <div class="card">
+      <div class="postage"><span>✦</span>2027</div>
+      <div class="eyebrow">Official Correspondence</div>
+      <h1>Letter Feedback Slip</h1>
+
+      <form id="feedbackForm" action="https://formspree.io/f/mjyrllbl" method="POST">
+        <!-- Card 1: Name -->
+        <div class="step active" data-step="0">
+          <div class="q-label">First things first — what's your name?</div>
+          <input type="text" id="senderName" name="sender_name" placeholder="Type your name or nickname..." required />
+          <div class="name-warning" id="nameWarning">please enter your name so i know who to blame.</div>
+        </div>
+
+        <!-- Card 2: Q1 -->
+        <div class="step" data-step="1">
+          <div class="q-label">1. Did you cry while reading this?</div>
+          <div class="btn-col">
+            <button type="button" class="choice-btn" data-group="q1" data-value="Yes, I was sobbing uncontrollably">Yes, I was sobbing uncontrollably</button>
+            <button type="button" class="choice-btn" data-group="q1" data-value="Who the hell cries at this?">Who the hell cries at this?</button>
+            <button type="button" class="choice-btn" data-group="q1" data-value="No, I'm not a crybaby">No, I'm not a crybaby</button>
+          </div>
+          <input type="hidden" name="q1_did_you_cry" id="q1Input" value="" />
+          <div class="reaction" id="react-q1"></div>
+        </div>
+
+        <!-- Card 3: Q2 -->
+        <div class="step" data-step="2">
+          <div class="q-label">2. Did I annoy or hurt you at any point in 2026?</div>
+          <div class="btn-row">
+            <button type="button" class="choice-btn" data-group="q2" data-value="Yes" data-msg="sounds like a you problem. now apologize to me.">Yes</button>
+            <button type="button" class="choice-btn" data-group="q2" data-value="No" data-msg="Yeah, I know I'm basically flawless.">No</button>
+          </div>
+          <input type="hidden" name="q2_annoy_or_hurt_2026" id="q2Input" value="" />
+          <div class="reaction" id="react-q2"></div>
+        </div>
+
+        <!-- Card 4: Q3 -->
+        <div class="step" data-step="3">
+          <div class="q-label">3. How much importance did I hold in your life in 2026?</div>
+          <textarea name="q3_importance_2026" id="q3Notes" rows="3" placeholder="e.g., percentage, ranking like 'top 2', or a short note..."></textarea>
+        </div>
+
+        <!-- Card 5: Q4 -->
+        <div class="step" data-step="4">
+          <div class="q-label">4. One thing you want to do together in 2027:</div>
+          <input type="text" name="q4_2027_plan" id="q4Input" placeholder="Write it down..." />
+        </div>
+
+        <!-- Card 6: Q5 -->
+        <div class="step" data-step="5">
+          <div class="q-label">5. How would you rate this letter?</div>
+          <div class="stars" id="starContainer">
+            <button type="button" class="star-btn" data-star="1">★</button>
+            <button type="button" class="star-btn" data-star="2">★</button>
+            <button type="button" class="star-btn" data-star="3">★</button>
+            <button type="button" class="star-btn" data-star="4">★</button>
+            <button type="button" class="star-btn" data-star="5">★</button>
+          </div>
+          <input type="hidden" name="q5_rating" id="q5Input" value="" />
+          <div class="reaction" id="react-q5"></div>
+          <div class="status-note" id="statusNote"></div>
+        </div>
+
+        <div class="nav-row">
+          <button type="button" class="nav-btn" id="backBtn" disabled>← Back</button>
+          <button type="button" class="nav-btn primary" id="nextBtn">Next →</button>
+          <button type="submit" class="nav-btn primary" id="submitBtn" style="display: none;">Stamp &amp; Submit</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="doneModal">
+    <div class="modal">
+      <h2>Stamped &amp; Delivered! ✦</h2>
+      <p>Your feedback slip has been officially filed away. Thanks for reading the letter — Happy New Year!</p>
+      <button type="button" class="nav-btn primary" id="replayBtn">Replay</button>
+    </div>
+  </div>
+
+  <script>
+    const steps = Array.from(document.querySelectorAll('.step'));
+    const backBtn = document.getElementById('backBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const submitBtn = document.getElementById('submitBtn');
+    const stepCounter = document.getElementById('stepCounter');
+    const progressFill = document.getElementById('progressFill');
+    const form = document.getElementById('feedbackForm');
+    const doneModal = document.getElementById('doneModal');
+    const statusNote = document.getElementById('statusNote');
+    const senderName = document.getElementById('senderName');
+    const nameWarning = document.getElementById('nameWarning');
+    let current = 0;
+
+    function updateDeck() {
+      steps.forEach((s, i) => s.classList.toggle('active', i === current));
+      stepCounter.textContent = `Card ${current + 1} of ${steps.length}`;
+      progressFill.style.width = `${((current + 1) / steps.length) * 100}%`;
+      backBtn.disabled = current === 0;
+      const isLast = current === steps.length - 1;
+      nextBtn.style.display = isLast ? 'none' : 'inline-block';
+      submitBtn.style.display = isLast ? 'inline-block' : 'none';
+    }
+
+    senderName.addEventListener('input', () => {
+      if (senderName.value.trim()) nameWarning.style.display = 'none';
+    });
+
+    document.querySelectorAll('.choice-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const group = btn.dataset.group;
+        document.querySelectorAll(`.choice-btn[data-group="${group}"]`).forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        document.getElementById(`${group}Input`).value = btn.dataset.value;
+        const reactBox = document.getElementById(`react-${group}`);
+        if (btn.dataset.msg) {
+          reactBox.textContent = btn.dataset.msg;
+          reactBox.classList.add('show');
+        } else {
+          reactBox.classList.remove('show');
+        }
+      });
+    });
+
+    const starBtns = document.querySelectorAll('.star-btn');
+    const q5Input = document.getElementById('q5Input');
+    const reactQ5 = document.getElementById('react-q5');
+
+    starBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const rating = Number(btn.dataset.star);
+        q5Input.value = `${rating}/5`;
+        starBtns.forEach(s => s.classList.toggle('active', Number(s.dataset.star) <= rating));
+        if (rating === 5) {
+          reactQ5.textContent = "Obviously, I knew I was a masterpiece. Thank you for finally admitting it.";
+        } else {
+          reactQ5.textContent = "My lawyer advised me not to accept this rating.";
+        }
+        reactQ5.classList.add('show');
+      });
+    });
+
+    backBtn.addEventListener('click', () => {
+      if (current > 0) { current--; updateDeck(); }
+    });
+
+    nextBtn.addEventListener('click', () => {
+      if (current === 0 && !senderName.value.trim()) {
+        nameWarning.style.display = 'block';
+        senderName.focus();
+        return;
+      }
+      if (current < steps.length - 1) { current++; updateDeck(); }
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+      statusNote.textContent = '';
+
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { 'Accept': 'application/json' }
+        });
+
+        if (res.ok) {
+          confetti({
+            particleCount: 140,
+            spread: 80,
+            origin: { y: 0.6 },
+            colors: ['#F5EFC6', '#4D0E12', '#A5BCD6', '#4A2E27', '#231815']
+          });
+          doneModal.classList.add('open');
+        } else {
+          statusNote.textContent = 'Could not send right now. Please try again!';
+        }
+      } catch (err) {
+        statusNote.textContent = 'Network error. Check your internet and try again!';
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Stamp & Submit';
+      }
+    });
+
+    document.getElementById('replayBtn').addEventListener('click', () => {
+      doneModal.classList.remove('open');
+      form.reset();
+      nameWarning.style.display = 'none';
+      document.querySelectorAll('.choice-btn').forEach(b => b.classList.remove('selected'));
+      document.querySelectorAll('.star-btn').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.reaction').forEach(r => r.classList.remove('show'));
+      current = 0;
+      updateDeck();
+    });
+
+    updateDeck();
+  </script>
+</body>
+</html>

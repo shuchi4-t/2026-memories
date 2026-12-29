@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VOL. 2026 → 2027 — A Year of Memories</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&family=Gaegu:wght@400;700&family=Nunito:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="stage">
+    <header class="topbar">
+      <span class="letter-vol">VOL. 2026 &rarr; 2027</span>
+    </header>
+
+    <div class="collage-layer" aria-hidden="true">
+      <img src="2.png" alt="" class="sticker screen-blend img-2" />
+      <img src="21.png" alt="" class="sticker img-21-left" />
+      <img src="3.png" alt="" class="sticker screen-blend img-3" />
+      <img src="10.png" alt="" class="sticker screen-blend img-10" />
+      <img src="1.png" alt="" class="sticker screen-blend img-1" />
+      <img src="21.png" alt="" class="sticker img-21-right" />
+    </div>
+
+    <section class="center-content">
+      <h1 class="hero-title">
+        Some people deserve<br />
+        their own little chapter.
+      </h1>
+      <p class="hero-sub">
+        a year of memories, a little appreciation, and a whole lot of love.
+      </p>
+      <div class="divider"></div>
+
+      <div class="paper-card-wrap">
+        <div class="tape"></div>
+        <div class="paper-card" id="gateCard">
+          <span class="card-sparkle">&#10022;</span>
+
+          <!-- Step 1: Name -->
+          <div id="step-name">
+            <label class="card-label" for="name-input">chapter for:</label>
+            <input
+              id="name-input"
+              class="card-input"
+              type="text"
+              placeholder="type your name..."
+              autocomplete="off"
+            />
+            <p id="name-error" class="card-error hidden"></p>
+            <button class="card-btn" type="button" id="openBtn">open &rarr;</button>
+          </div>
+
+          <!-- Step 2: Password -->
+          <div id="step-password" class="hidden">
+            <label class="card-label" for="password-input">
+              enter your password (provided before)
+            </label>
+            <input
+              id="password-input"
+              class="card-input"
+              type="password"
+              placeholder="secret word..."
+              autocomplete="off"
+            />
+            <p id="password-error" class="card-error hidden"></p>
+            <div class="btn-row">
+              <button class="card-btn btn-ghost" type="button" id="backBtn">&larr; back</button>
+              <button class="card-btn" type="button" id="unlockBtn">unlock &rarr;</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Unlocked Spiral Notebook Spread -->
+    <section id="resultCard" class="notebook-spread hidden">
+      <div class="notebook-page notebook-left">
+        <div class="polaroid-wrap">
+          <div class="tape polaroid-tape"></div>
+          <div class="polaroid-frame">
+            <div class="polaroid-empty" id="photoPlaceholder">✦</div>
+            <img id="chapterPhoto" src="" alt="" class="hidden" />
+          </div>
+        </div>
+        <p class="left-caption" id="leftCaption">a little chapter, just for you.</p>
+      </div>
+
+      <div class="spiral-spine" aria-hidden="true"></div>
+
+      <div class="notebook-page notebook-right">
+        <div class="letter-body-wrap" id="letterBodyWrap">
+          <span class="letter-vol notebook-vol">VOL. 2026 &rarr; 2027</span>
+          <h2 id="greeting"></h2>
+          <p id="message"></p>
+        </div>
+
+        <div>
+          <div class="page-nav hidden" id="pageNav">
+            <button type="button" class="page-btn" id="prevPageBtn">&larr; prev</button>
+            <span class="page-indicator" id="pageIndicator">1 / 1</span>
+            <button type="button" class="page-btn" id="nextPageBtn">next &rarr;</button>
+          </div>
+
+          <div class="letter-footer">
+            <button class="card-btn btn-ghost" type="button" id="closeBtn">&larr; close</button>
+            <a href="note.html" class="card-btn">leave a note &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="bottombar"></footer>
+  </main>
+
+  <script>
+    const CHAPTERS = {
+      ameen: {
+        name: "Ameen",
+        password: "300703",
+        message: `Write your letter for Ameen here.`,
+        photo: "",
+        caption: "a little chapter, just for you."
+      },
+      anas: {
+        name: "Anas",
+        password: "270205",
+        message: `Write your letter for Anas here.`,
+        photo: "",
+        caption: "a little chapter, just for you."
+      },
+      sonu: {
+        name: "Sonu",
+        password: "140211",
+        message: `Write your letter for Sonu here.`,
+        photo: "",
+        caption: "a little chapter, just for you."
+      },
+      aisha: {
+        name: "Aisha",
+        password: "071108",
+        message: `Write your letter for Aisha here.`,
+        photo: "",
+        caption: "a little chapter, just for you."
+      },
+      vanshika: {
+        name: "Vanshika",
+        password: "150809",
+        message: `Write your letter for Vanshika here.`,
+        photo: "",
+        caption: "a little chapter, just for you."
+      },
+      lavanya: {
+        name: "Lavanya",
+        password: "170108",
+        message: `Write your letter for Lavanya here.`,
+        photo: "",
+        caption: "a little chapter, just for you."
+      },
+      parth: {
+        name: "Parth",
+        password: "041103",
+        message: `Write your letter for Parth here.`,
+        photo: "",
+        caption: "a little chapter, just for you."
+      }
+    };
+
+    let activeKey = null;
+    let currentPages = [];
+    let currentPageIndex = 0;
+
+    const stepName = document.getElementById("step-name");
+    const stepPass = document.getElementById("step-password");
+    const nameInput = document.getElementById("name-input");
+    const passInput = document.getElementById("password-input");
+    const nameError = document.getElementById("name-error");
+    const passError = document.getElementById("password-error");
+    const resultCard = document.getElementById("resultCard");
+    const centerContent = document.querySelector(".center-content");
+
+    function splitIntoPages(text, maxChars = 650) {
+      if (text.includes("\n---\n")) {
+        return text.split("\n---\n").map((p) => p.trim()).filter(Boolean);
+      }
+      const paragraphs = text.split(/\n\s*\n/);
+      const pages = [];
+      let bucket = "";
+
+      for (const para of paragraphs) {
+        const candidate = bucket ? bucket + "\n\n" + para : para;
+        if (candidate.length > maxChars && bucket) {
+          pages.push(bucket.trim());
+          bucket = para;
+        } else {
+          bucket = candidate;
+        }
+      }
+      if (bucket.trim()) pages.push(bucket.trim());
+      return pages.length ? pages : [text];
+    }
+
+    function renderPage(animate = false) {
+      const wrap = document.getElementById("letterBodyWrap");
+      const greetingEl = document.getElementById("greeting");
+      const messageEl = document.getElementById("message");
+      const pageNav = document.getElementById("pageNav");
+      const indicator = document.getElementById("pageIndicator");
+      const prevBtn = document.getElementById("prevPageBtn");
+      const nextBtn = document.getElementById("nextPageBtn");
+
+      greetingEl.classList.toggle("hidden", currentPageIndex !== 0);
+      messageEl.textContent = currentPages[currentPageIndex] || "";
+
+      if (currentPages.length > 1) {
+        pageNav.classList.remove("hidden");
+        indicator.textContent = `${currentPageIndex + 1} / ${currentPages.length}`;
+        prevBtn.disabled = currentPageIndex === 0;
+        nextBtn.disabled = currentPageIndex === currentPages.length - 1;
+      } else {
+        pageNav.classList.add("hidden");
+      }
+
+      if (animate) {
+        wrap.classList.remove("flipping");
+        void wrap.offsetWidth;
+        wrap.classList.add("flipping");
+      }
+      wrap.scrollTop = 0;
+    }
+
+    function checkName() {
+      const rawName = nameInput.value.trim().toLowerCase();
+      if (!rawName) {
+        nameError.textContent = "type your name first.";
+        nameError.classList.remove("hidden");
+        return;
+      }
+      if (!CHAPTERS[rawName]) {
+        nameError.textContent = "hmm, couldn't find a chapter for that name.";
+        nameError.classList.remove("hidden");
+        return;
+      }
+      nameError.classList.add("hidden");
+      activeKey = rawName;
+      stepName.classList.add("hidden");
+      stepPass.classList.remove("hidden");
+      passInput.value = "";
+      passError.classList.add("hidden");
+      passInput.focus();
+    }
+
+    function checkPassword() {
+      const chapter = CHAPTERS[activeKey];
+      if (!chapter || passInput.value.trim() !== chapter.password) {
+        passError.textContent = "nope, wrong password — nice try.";
+        passError.classList.remove("hidden");
+        return;
+      }
+      passError.classList.add("hidden");
+      centerContent.classList.add("hidden");
+
+      document.getElementById("greeting").textContent = "hey " + chapter.name + ",";
+      currentPages = splitIntoPages(chapter.message);
+      currentPageIndex = 0;
+      renderPage(false);
+
+      const photoEl = document.getElementById("chapterPhoto");
+      const placeholder = document.getElementById("photoPlaceholder");
+      const leftCap = document.getElementById("leftCaption");
+
+      if (chapter.photo) {
+        photoEl.src = chapter.photo;
+        photoEl.classList.remove("hidden");
+        placeholder.classList.add("hidden");
+      } else {
+        photoEl.classList.add("hidden");
+        placeholder.classList.remove("hidden");
+      }
+      leftCap.textContent = chapter.caption || "a little chapter, just for you.";
+
+      resultCard.classList.remove("hidden");
+    }
+
+    function goBack() {
+      activeKey = null;
+      passInput.value = "";
+      passError.classList.add("hidden");
+      stepPass.classList.add("hidden");
+      stepName.classList.remove("hidden");
+      nameInput.focus();
+    }
+
+    document.getElementById("openBtn").addEventListener("click", checkName);
+    document.getElementById("unlockBtn").addEventListener("click", checkPassword);
+    document.getElementById("backBtn").addEventListener("click", goBack);
+    document.getElementById("prevPageBtn").addEventListener("click", () => {
+      if (currentPageIndex > 0) {
+        currentPageIndex--;
+        renderPage(true);
+      }
+    });
+    document.getElementById("nextPageBtn").addEventListener("click", () => {
+      if (currentPageIndex < currentPages.length - 1) {
+        currentPageIndex++;
+        renderPage(true);
+      }
+    });
+    document.getElementById("closeBtn").addEventListener("click", () => {
+      resultCard.classList.add("hidden");
+      centerContent.classList.remove("hidden");
+      goBack();
+    });
+
+    nameInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") checkName();
+    });
+    passInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") checkPassword();
+    });
+  </script>
+</body>
+</html>

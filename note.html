@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leave a Note — VOL. 2026 → 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #231815;           /* Java Brown */
+      --card: #F5EFC6;         /* Transparent Yellow */
+      --ink: #231815;          /* Java Brown */
+      --muted: #4A2E27;        /* Potting Soil */
+      --accent: #4D0E12;       /* Sceptre Red */
+      --accent-hover: #36090C;
+      --accent-soft: rgba(77, 14, 18, 0.12);
+      --border: #A5BCD6;       /* Cerulean Blue */
+      --cream: #F5EFC6;        /* Transparent Yellow */
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 520px;
+    }
+
+    .card {
+      position: relative;
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 24px;
+      padding: 36px 28px 28px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      line-height: 1.15;
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+
+    .sub {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 20px;
+      line-height: 1.45;
+    }
+
+    input[type="text"], textarea {
+      width: 100%;
+      padding: 13px 15px;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      background: #FFFDF7;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 15px;
+      outline: none;
+      margin-bottom: 14px;
+      transition: border-color 0.2s;
+    }
+
+    input[type="text"]:focus, textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .status {
+      font-size: 13px;
+      color: var(--accent);
+      margin-bottom: 12px;
+      min-height: 18px;
+    }
+
+    .btn-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-top: 16px;
+      border-top: 1px dashed var(--border);
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      border: 2px solid var(--border);
+      background: transparent;
+      color: var(--ink);
+      transition: all 0.2s;
+    }
+
+    .btn:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--cream);
+    }
+
+    .btn.primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div class="eyebrow">VOL. 2026 &rarr; 2027</div>
+      <h1>Leave a note</h1>
+      <p class="sub">(optional &mdash; you don't really have to do it if you don't want to.)</p>
+
+      <form id="noteForm" action="https://formspree.io/f/mjyrllbl" method="POST">
+        <input type="text" name="note_sender_name" placeholder="Your name (optional)..." />
+        <textarea name="personal_note" id="noteText" rows="5" placeholder="write anything you want here..."></textarea>
+        <div class="status" id="statusNote"></div>
+
+        <div class="btn-row">
+          <a href="feedback.html" class="btn">skip to feedback &rarr;</a>
+          <button type="submit" class="btn primary" id="sendBtn">send &amp; continue &rarr;</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('noteForm');
+    const noteText = document.getElementById('noteText');
+    const sendBtn = document.getElementById('sendBtn');
+    const statusNote = document.getElementById('statusNote');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      // If they left it blank, just move on to feedback.html
+      if (!noteText.value.trim()) {
+        window.location.href = 'feedback.html';
+        return;
+      }
+
+      sendBtn.disabled = true;
+      sendBtn.textContent = 'sending...';
+      statusNote.textContent = '';
+
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { 'Accept': 'application/json' }
+        });
+
+        if (res.ok) {
+          window.location.href = 'feedback.html';
+        } else {
+          statusNote.textContent = 'could not send right now — you can still skip to feedback!';
+          sendBtn.disabled = false;
+          sendBtn.textContent = 'send & continue →';
+        }
+      } catch (err) {
+        statusNote.textContent = 'network error — try again or skip to feedback!';
+        sendBtn.disabled = false;
+        sendBtn.textContent = 'send & continue →';
+      }
+    });
+  </script>
+</body>
+</html>
