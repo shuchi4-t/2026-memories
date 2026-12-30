@@ -6,7 +6,7 @@
   <title>Leave a Note — VOL. 2026 → 2027</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Gaegu:wght@400;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-dark: #23181c;
@@ -19,38 +19,119 @@
       --btn-hover: #472e38;
       --muted: #7e616a;
       --error: #a63d55;
-      --border: rgba(42, 29, 34, 0.25);
+      --border: rgba(42, 29, 34, 0.22);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       min-height: 100vh;
-      background:
-        radial-gradient(circle at 50% 45%, rgba(64, 41, 49, 0.55) 0%, rgba(28, 18, 22, 0.96) 100%),
-        var(--bg-dark);
+      background-color: var(--bg-dark);
+      background-image:
+        radial-gradient(circle at 50% 45%, rgba(196, 92, 114, 0.16) 0%, transparent 58%),
+        radial-gradient(rgba(250, 240, 241, 0.08) 1px, transparent 1px);
+      background-size: 100% 100%, 28px 28px;
       color: var(--ink-dark);
       font-family: 'DM Sans', sans-serif;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 24px 16px;
+      padding: 40px 16px;
+      overflow-x: hidden;
+    }
+
+    .topbar-label {
+      font-family: 'Gaegu', cursive;
+      font-size: 1.15rem;
+      letter-spacing: 0.06em;
+      color: rgba(250, 240, 241, 0.65);
+      margin-bottom: 28px;
     }
 
     .wrap {
+      position: relative;
       width: 100%;
       max-width: 520px;
     }
 
+    /* Tilted "skip →" sticky-note tab on the right side */
+    .skip-tab {
+      position: absolute;
+      top: 56px;
+      right: -28px;
+      background: #e6d1d5;
+      color: var(--ink-dark);
+      font-family: 'Gaegu', cursive;
+      font-size: 1.05rem;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 10px 16px 10px 22px;
+      border-radius: 4px 10px 10px 4px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      transform: rotate(3deg);
+      transition: transform 0.2s ease, background 0.2s ease;
+      z-index: 1;
+      border: 1px solid rgba(42, 29, 34, 0.14);
+    }
+
+    .skip-tab:hover {
+      background: #dfbfc6;
+      transform: rotate(3deg) translateX(6px);
+    }
+
+    /* Spiral binding row */
+    .spiral-row {
+      position: relative;
+      z-index: 4;
+      display: flex;
+      justify-content: space-evenly;
+      align-items: center;
+      padding: 0 24px;
+      margin-bottom: -16px;
+      pointer-events: none;
+    }
+
+    .ring {
+      width: 16px;
+      height: 36px;
+      border: 4px solid #3c2a30;
+      border-bottom-color: transparent;
+      border-radius: 12px 12px 0 0;
+      background: transparent;
+      box-shadow: inset 1px 2px 3px rgba(250, 240, 241, 0.25);
+      position: relative;
+    }
+
+    .ring::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--bg-dark);
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.5);
+    }
+
     .card {
       position: relative;
-      background:
-        radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.4), transparent 60%),
-        var(--paper);
+      z-index: 2;
+      background-color: var(--paper);
+      background-image:
+        linear-gradient(to right, rgba(196, 92, 114, 0.28) 1px, transparent 1px),
+        linear-gradient(to bottom, transparent 31px, rgba(196, 92, 114, 0.11) 32px);
+      background-size: 100% 100%, 100% 32px;
+      background-position: 36px 0, 0 18px;
       border: 1px solid var(--paper-dark);
-      border-radius: 24px;
-      padding: 36px 28px 28px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.52);
+      border-radius: 8px 8px 20px 20px;
+      padding: 46px 30px 28px 52px;
+      box-shadow:
+        0 26px 60px rgba(0, 0, 0, 0.55),
+        0 6px 0 #e6d1d5,
+        0 12px 0 #d9bfc5;
     }
 
     .eyebrow {
@@ -64,39 +145,48 @@
 
     h1 {
       font-family: 'Playfair Display', serif;
-      font-size: 28px;
+      font-size: 30px;
       line-height: 1.15;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       color: var(--ink-dark);
     }
 
     .sub {
-      font-size: 14px;
+      font-family: 'Gaegu', cursive;
+      font-size: 1.12rem;
       color: var(--muted);
-      margin-bottom: 20px;
-      line-height: 1.45;
+      margin-bottom: 22px;
+      line-height: 1.35;
     }
 
     input[type="text"], textarea {
       width: 100%;
-      padding: 13px 15px;
-      border: 1px solid rgba(42, 29, 34, 0.35);
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.45);
+      padding: 12px 14px;
+      border: 1px solid rgba(42, 29, 34, 0.28);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.55);
       color: var(--ink-dark);
       font-family: inherit;
       font-size: 15px;
       outline: none;
       margin-bottom: 14px;
-      transition: border-color 0.2s;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    textarea {
+      font-family: 'Gaegu', cursive;
+      font-size: 1.2rem;
+      line-height: 28px;
+      resize: vertical;
     }
 
     input[type="text"]::placeholder, textarea::placeholder {
-      color: rgba(42, 29, 34, 0.5);
+      color: rgba(42, 29, 34, 0.45);
     }
 
     input[type="text"]:focus, textarea:focus {
       border-color: var(--ink-pink);
+      box-shadow: 0 0 0 3px rgba(196, 92, 114, 0.14);
     }
 
     .status {
@@ -124,7 +214,7 @@
       font-weight: 700;
       cursor: pointer;
       text-decoration: none;
-      border: 1px solid rgba(42, 29, 34, 0.35);
+      border: 1px solid rgba(42, 29, 34, 0.3);
       background: transparent;
       color: var(--ink-dark);
       transition: all 0.2s;
@@ -144,10 +234,38 @@
       background: var(--btn-hover);
       border-color: var(--btn-hover);
     }
+
+    @media (max-width: 600px) {
+      .skip-tab {
+        display: none;
+      }
+      .card {
+        padding: 44px 22px 26px 40px;
+        background-position: 24px 0, 0 18px;
+      }
+    }
   </style>
 </head>
 <body>
+  <div class="topbar-label">year-end letter shop</div>
+
   <div class="wrap">
+    <!-- Tilted right-side sticky tab -->
+    <a href="feedback.html" class="skip-tab">skip &rarr;</a>
+
+    <!-- Spiral rings -->
+    <div class="spiral-row" aria-hidden="true">
+      <div class="ring"></div>
+      <div class="ring"></div>
+      <div class="ring"></div>
+      <div class="ring"></div>
+      <div class="ring"></div>
+      <div class="ring"></div>
+      <div class="ring"></div>
+      <div class="ring"></div>
+      <div class="ring"></div>
+    </div>
+
     <div class="card">
       <div class="eyebrow">VOL. 2026 &rarr; 2027</div>
       <h1>Leave a note</h1>
