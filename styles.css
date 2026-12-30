@@ -528,35 +528,38 @@ button {
    MOBILE-ONLY LAYOUT (laptop stays 100% untouched)
    ============================================ */
 @media (max-width: 900px) {
+  .collage-layer {
+    opacity: 0.32;
+  }
   .img-2 {
-    width: 130px;
-    top: 7%;
-    left: -18px;
+    width: 105px;
+    top: 2%;
+    left: -14px;
   }
   .img-21-left {
-    width: 95px;
-    top: 10%;
-    left: 22%;
+    width: 72px;
+    top: 3%;
+    left: 24%;
   }
   .img-3 {
-    width: 120px;
-    top: 7%;
-    right: -6px;
+    width: 95px;
+    top: 2%;
+    right: -10px;
   }
   .img-10 {
-    width: 74px;
-    bottom: 3%;
-    left: 5%;
+    width: 68px;
+    bottom: 2%;
+    left: 4%;
   }
   .img-21-right {
-    width: 95px;
-    bottom: 13%;
-    right: 6%;
+    width: 80px;
+    bottom: 10%;
+    right: 4%;
   }
   .img-1 {
-    width: 95px;
-    bottom: 1%;
-    right: -4px;
+    width: 80px;
+    bottom: 0%;
+    right: -6px;
   }
 }
 
@@ -570,11 +573,6 @@ button {
   .topbar {
     font-size: 14px;
     padding-bottom: 10px;
-  }
-
-  /* Soften stickers so they don't fight with text on small screens */
-  .collage-layer {
-    opacity: 0.45;
   }
 
   .center-content {
