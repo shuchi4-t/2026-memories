@@ -55,24 +55,25 @@
       max-width: 520px;
     }
 
-    /* Tilted "skip →" sticky-note tab on the right side */
+    /* Tilted "skip →" sticky-note tab clearly peeking out */
     .skip-tab {
       position: absolute;
       top: 56px;
-      right: -28px;
+      right: -68px;
       background: #e6d1d5;
       color: var(--ink-dark);
       font-family: 'Gaegu', cursive;
-      font-size: 1.05rem;
+      font-size: 1.1rem;
       font-weight: 700;
       text-decoration: none;
-      padding: 10px 16px 10px 22px;
+      padding: 10px 18px 10px 26px;
       border-radius: 4px 10px 10px 4px;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
       transform: rotate(3deg);
       transition: transform 0.2s ease, background 0.2s ease;
       z-index: 1;
       border: 1px solid rgba(42, 29, 34, 0.14);
+      white-space: nowrap;
     }
 
     .skip-tab:hover {
@@ -198,16 +199,15 @@
 
     .btn-row {
       display: flex;
-      justify-content: space-between;
+      justify-content: flex-end;
       align-items: center;
       gap: 10px;
       padding-top: 16px;
       border-top: 1px dashed var(--border);
-      flex-wrap: wrap;
     }
 
     .btn {
-      padding: 11px 20px;
+      padding: 11px 22px;
       border-radius: 999px;
       font-family: inherit;
       font-size: 14px;
@@ -218,10 +218,6 @@
       background: transparent;
       color: var(--ink-dark);
       transition: all 0.2s;
-    }
-
-    .btn:hover {
-      background: rgba(42, 29, 34, 0.08);
     }
 
     .btn.primary {
@@ -235,9 +231,13 @@
       border-color: var(--btn-hover);
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 680px) {
       .skip-tab {
-        display: none;
+        top: -12px;
+        right: 12px;
+        padding: 6px 14px;
+        transform: rotate(-2deg);
+        z-index: 5;
       }
       .card {
         padding: 44px 22px 26px 40px;
@@ -277,7 +277,6 @@
         <div class="status" id="statusNote"></div>
 
         <div class="btn-row">
-          <a href="feedback.html" class="btn">skip to feedback &rarr;</a>
           <button type="submit" class="btn primary" id="sendBtn">send &amp; continue &rarr;</button>
         </div>
       </form>
