@@ -10,23 +10,27 @@
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
   <style>
     :root {
-      --bg: #231815;
-      --card: #F5EFC6;
-      --ink: #231815;
-      --muted: #4A2E27;
-      --accent: #4D0E12;
-      --accent-hover: #36090C;
-      --accent-soft: rgba(77, 14, 18, 0.12);
-      --border: #A5BCD6;
-      --stamp: #4D0E12;
-      --cream: #F5EFC6;
+      --bg: #191614;
+      --card: #e6d7c1;
+      --card-dark: #d8c5aa;
+      --ink: #1f1b18;
+      --muted: #6f5f53;
+      --accent: #df8290;
+      --btn-bg: #1a1715;
+      --btn-hover: #2c2623;
+      --accent-soft: rgba(223, 130, 144, 0.16);
+      --border: rgba(31, 27, 24, 0.35);
+      --stamp: #a63446;
+      --cream: #efe6d8;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       min-height: 100vh;
-      background: var(--bg);
+      background:
+        radial-gradient(circle at 50% 45%, rgba(48, 41, 37, 0.55) 0%, rgba(20, 17, 15, 0.96) 100%),
+        var(--bg);
       color: var(--ink);
       font-family: 'DM Sans', sans-serif;
       display: flex;
@@ -54,7 +58,7 @@
 
     .progress-track {
       height: 8px;
-      background: rgba(245, 239, 198, 0.18);
+      background: rgba(239, 230, 216, 0.18);
       border-radius: 999px;
       overflow: hidden;
       margin-bottom: 20px;
@@ -63,18 +67,20 @@
     .progress-fill {
       height: 100%;
       width: 0%;
-      background: var(--border);
+      background: var(--accent);
       border-radius: 999px;
       transition: width 0.35s ease;
     }
 
     .card {
       position: relative;
-      background: var(--card);
-      border: 2px solid var(--border);
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.25), transparent 60%),
+        var(--card);
+      border: 1px solid var(--card-dark);
       border-radius: 24px;
       padding: 36px 28px 28px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.52);
       overflow: hidden;
     }
 
@@ -96,7 +102,7 @@
       letter-spacing: 0.08em;
       transform: rotate(6deg);
       opacity: 0.85;
-      background: var(--accent-soft);
+      background: rgba(166, 52, 70, 0.08);
       pointer-events: none;
     }
 
@@ -139,14 +145,18 @@
     input[type="text"], textarea {
       width: 100%;
       padding: 13px 15px;
-      border: 2px solid var(--border);
+      border: 1px solid rgba(31, 27, 24, 0.45);
       border-radius: 14px;
-      background: #FFFDF7;
+      background: rgba(255, 255, 255, 0.35);
       color: var(--ink);
       font-family: inherit;
       font-size: 15px;
       outline: none;
       transition: border-color 0.2s;
+    }
+
+    input[type="text"]::placeholder, textarea::placeholder {
+      color: rgba(31, 27, 24, 0.55);
     }
 
     input[type="text"]:focus, textarea:focus {
@@ -171,9 +181,9 @@
       flex: 1;
       min-width: 110px;
       padding: 12px 16px;
-      border: 2px solid var(--border);
+      border: 1px solid rgba(31, 27, 24, 0.45);
       border-radius: 14px;
-      background: #FFFDF7;
+      background: rgba(255, 255, 255, 0.35);
       color: var(--ink);
       font-family: inherit;
       font-size: 15px;
@@ -193,8 +203,8 @@
     }
 
     .choice-btn.selected {
-      background: var(--accent);
-      border-color: var(--accent);
+      background: var(--btn-bg);
+      border-color: var(--btn-bg);
       color: var(--cream);
     }
 
@@ -209,7 +219,7 @@
       background: none;
       border: none;
       cursor: pointer;
-      color: #D8CFC2;
+      color: rgba(31, 27, 24, 0.22);
       transition: transform 0.15s, color 0.15s;
       padding: 0;
     }
@@ -220,7 +230,7 @@
       margin-top: 14px;
       padding: 12px 14px;
       border-radius: 12px;
-      background: var(--accent-soft);
+      background: rgba(166, 52, 70, 0.1);
       color: var(--stamp);
       font-size: 14px;
       font-weight: 600;
@@ -253,25 +263,29 @@
       font-size: 14px;
       font-weight: 700;
       cursor: pointer;
-      border: 2px solid var(--border);
+      border: 1px solid rgba(31, 27, 24, 0.45);
       background: transparent;
       color: var(--ink);
       transition: all 0.2s;
     }
 
+    .nav-btn:hover {
+      background: rgba(31, 27, 24, 0.08);
+    }
+
     .nav-btn.primary {
-      background: var(--accent);
-      border-color: var(--accent);
+      background: var(--btn-bg);
+      border-color: var(--btn-bg);
       color: var(--cream);
     }
 
-    .nav-btn.primary:hover { background: var(--accent-hover); }
+    .nav-btn.primary:hover { background: var(--btn-hover); }
     .nav-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(35, 24, 21, 0.72);
+      background: rgba(25, 22, 20, 0.78);
       display: none;
       align-items: center;
       justify-content: center;
@@ -283,13 +297,13 @@
 
     .modal {
       background: var(--card);
-      border: 2px solid var(--border);
+      border: 1px solid var(--card-dark);
       border-radius: 24px;
       max-width: 400px;
       width: 100%;
       padding: 32px 26px;
       text-align: center;
-      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55);
     }
 
     .modal h2 {
@@ -497,7 +511,7 @@
             particleCount: 140,
             spread: 80,
             origin: { y: 0.6 },
-            colors: ['#F5EFC6', '#4D0E12', '#A5BCD6', '#4A2E27', '#231815']
+            colors: ['#efe6d8', '#df8290', '#e6d7c1', '#a63446', '#191614']
           });
           doneModal.classList.add('open');
         } else {
