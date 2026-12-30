@@ -122,50 +122,57 @@
     const CHAPTERS = {
       ameen: {
         name: "Ameen",
-        password: "300703",
-        message: `Write your letter for Ameen here.`,
+        encrypted: {
+          // paste output from lockChapter("300703", "your letter") here
+        },
         photo: "",
         caption: "a little chapter, just for you."
       },
       anas: {
         name: "Anas",
-        password: "270205",
-        message: `Write your letter for Anas here.`,
+        encrypted: {
+          // paste output from lockChapter("270205", "your letter") here
+        },
         photo: "",
         caption: "a little chapter, just for you."
       },
       sonu: {
         name: "Sonu",
-        password: "140211",
-        message: `Write your letter for Sonu here.`,
+        encrypted: {
+          // paste output from lockChapter("140211", "your letter") here
+        },
         photo: "",
         caption: "a little chapter, just for you."
       },
       aisha: {
         name: "Aisha",
-        password: "071108",
-        message: `Write your letter for Aisha here.`,
+        encrypted: {
+          // paste output from lockChapter("071108", "your letter") here
+        },
         photo: "",
         caption: "a little chapter, just for you."
       },
       vanshika: {
         name: "Vanshika",
-        password: "150809",
-        message: `Write your letter for Vanshika here.`,
+        encrypted: {
+          // paste output from lockChapter("150809", "your letter") here
+        },
         photo: "",
         caption: "a little chapter, just for you."
       },
       lavanya: {
         name: "Lavanya",
-        password: "170108",
-        message: `Write your letter for Lavanya here.`,
+        encrypted: {
+          // paste output from lockChapter("170108", "your letter") here
+        },
         photo: "",
         caption: "a little chapter, just for you."
       },
       parth: {
         name: "Parth",
-        password: "041103",
-        message: `Write your letter for Parth here.`,
+        encrypted: {
+          // paste output from lockChapter("041103", "your letter") here
+        },
         photo: "",
         caption: "a little chapter, just for you."
       }
@@ -183,6 +190,44 @@
     const passError = document.getElementById("password-error");
     const resultCard = document.getElementById("resultCard");
     const centerContent = document.querySelector(".center-content");
+
+    async function decryptMessage(encryptedObj, password) {
+      if (!encryptedObj || !encryptedObj.salt || !encryptedObj.iv || !encryptedObj.data) {
+        return null;
+      }
+      const dec = new TextDecoder();
+      const fromB64 = (b64) => Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+
+      try {
+        const keyMaterial = await crypto.subtle.importKey(
+          "raw",
+          new TextEncoder().encode(password),
+          "PBKDF2",
+          false,
+          ["deriveKey"]
+        );
+        const key = await crypto.subtle.deriveKey(
+          {
+            name: "PBKDF2",
+            salt: fromB64(encryptedObj.salt),
+            iterations: 100000,
+            hash: "SHA-256"
+          },
+          keyMaterial,
+          { name: "AES-GCM", length: 256 },
+          false,
+          ["decrypt"]
+        );
+        const decrypted = await crypto.subtle.decrypt(
+          { name: "AES-GCM", iv: fromB64(encryptedObj.iv) },
+          key,
+          fromB64(encryptedObj.data)
+        );
+        return dec.decode(decrypted);
+      } catch (err) {
+        return null;
+      }
+    }
 
     function splitIntoPages(text, maxChars = 650) {
       if (text.includes("\n---\n")) {
@@ -255,18 +300,22 @@
       passInput.focus();
     }
 
-    function checkPassword() {
+    async function checkPassword() {
       const chapter = CHAPTERS[activeKey];
-      if (!chapter || passInput.value.trim() !== chapter.password) {
+      const password = passInput.value.trim();
+      const decryptedMessage = chapter ? await decryptMessage(chapter.encrypted, password) : null;
+
+      if (decryptedMessage === null) {
         passError.textContent = "nope, wrong password — nice try.";
         passError.classList.remove("hidden");
         return;
       }
+
       passError.classList.add("hidden");
       centerContent.classList.add("hidden");
 
       document.getElementById("greeting").textContent = "hey " + chapter.name + ",";
-      currentPages = splitIntoPages(chapter.message);
+      currentPages = splitIntoPages(decryptedMessage);
       currentPageIndex = 0;
       renderPage(false);
 
