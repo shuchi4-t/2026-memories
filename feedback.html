@@ -526,14 +526,7 @@
     });
 
     document.getElementById('replayBtn').addEventListener('click', () => {
-      doneModal.classList.remove('open');
-      form.reset();
-      nameWarning.style.display = 'none';
-      document.querySelectorAll('.choice-btn').forEach(b => b.classList.remove('selected'));
-      document.querySelectorAll('.star-btn').forEach(s => s.classList.remove('active'));
-      document.querySelectorAll('.reaction').forEach(r => r.classList.remove('show'));
-      current = 0;
-      updateDeck();
+      window.location.href = 'index.html';
     });
 
     updateDeck();
