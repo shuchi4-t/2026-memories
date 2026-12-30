@@ -528,17 +528,20 @@ button {
    MOBILE-ONLY STICKERS (laptop stays 100% untouched)
    ============================================ */
 @media (max-width: 780px) {
-  .collage-layer {
-    opacity: 1;
+  .stage {
+    padding: 16px 16px 24px;
   }
 
-  /* Top row — sits cleanly BELOW the top line and ABOVE the title */
-  .img-2 {
-    width: 145px;
-    top: 8.5%;
-    left: -12px;
-    transform: rotate(-12deg);
+  .center-content {
+    width: 100%;
+    padding: 28px 0;
   }
+
+  .paper-card-wrap {
+    width: 100%;
+    max-width: 360px;
+  }
+}
 
   .img-21-left {
     width: 95px;
