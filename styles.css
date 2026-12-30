@@ -37,7 +37,6 @@ body {
   padding: 20px 32px;
 }
 
-/* Subtle dark paper grain texture */
 .stage::before {
   content: '';
   position: absolute;
@@ -48,7 +47,6 @@ body {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
 }
 
-/* Top bar */
 .topbar {
   position: relative;
   z-index: 20;
@@ -77,10 +75,10 @@ body {
   color: var(--ink-pink);
 }
 
-/* Center hero copy & torn-paper card */
 .center-content {
   position: relative;
   z-index: 15;
+  width: 100%;
   max-width: 720px;
   margin: auto;
   transform: translateY(-18px);
@@ -127,11 +125,11 @@ label {
 
 .paper-card-wrap {
   position: relative;
-  display: inline-block;
-  width: min(460px, 92vw);
+  display: block;
+  width: min(460px, 100%);
+  margin: 0 auto;
 }
 
-/* Masking tape */
 .tape {
   position: absolute;
   top: -16px;
@@ -251,7 +249,6 @@ button {
   color: #1f1b18;
 }
 
-/* Open Spiral Notebook Spread — nearly full screen */
 .notebook-spread {
   position: relative;
   z-index: 25;
@@ -274,11 +271,9 @@ button {
   overflow: hidden;
 }
 
-/* Left page: dark halftone scrapbook side */
 .notebook-left {
   background-color: #262220;
-  background-image:
-    radial-gradient(rgba(239, 230, 216, 0.14) 1.5px, transparent 1.5px);
+  background-image: radial-gradient(rgba(239, 230, 216, 0.14) 1.5px, transparent 1.5px);
   background-size: 9px 9px;
   justify-content: center;
   align-items: center;
@@ -330,10 +325,8 @@ button {
   line-height: 1.35;
 }
 
-/* Center spiral binding */
 .spiral-spine {
-  background:
-    linear-gradient(90deg, #1b1715 0%, #3a322d 48%, #f2ece4 52%, #e8dfd5 100%);
+  background: linear-gradient(90deg, #1b1715 0%, #3a322d 48%, #f2ece4 52%, #e8dfd5 100%);
   position: relative;
 }
 
@@ -355,16 +348,11 @@ button {
   background-size: 100% 28px;
 }
 
-/* Right page: clean handwritten letter paper */
 .notebook-right {
   background: #faf6f0;
   color: #1f1b18;
   justify-content: space-between;
-  background-image: linear-gradient(
-    to bottom,
-    transparent 31px,
-    rgba(31, 27, 24, 0.05) 32px
-  );
+  background-image: linear-gradient(to bottom, transparent 31px, rgba(31, 27, 24, 0.05) 32px);
   background-size: 100% 32px;
 }
 
@@ -446,7 +434,6 @@ button {
   padding-top: 16px;
 }
 
-/* Bottom hairline */
 .bottombar {
   position: relative;
   z-index: 20;
@@ -454,7 +441,6 @@ button {
   height: 12px;
 }
 
-/* Collage layer */
 .collage-layer {
   position: absolute;
   inset: 0;
@@ -525,57 +511,152 @@ button {
 }
 
 /* ============================================
-   MOBILE-ONLY STICKERS (laptop stays 100% untouched)
+   MOBILE-ONLY (laptop stays 100% untouched)
    ============================================ */
 @media (max-width: 780px) {
   .stage {
     padding: 16px 16px 24px;
+    min-height: 100dvh;
+    overflow-y: auto;
   }
 
   .center-content {
     width: 100%;
+    max-width: 100%;
+    transform: none;
     padding: 28px 0;
+  }
+
+  .hero-title {
+    font-size: 2.15rem;
+    margin-top: 0;
+    margin-bottom: 14px;
+    padding: 0 4px;
+  }
+
+  .hero-sub {
+    font-size: 1.05rem;
+    padding: 0 6px;
+    margin-bottom: 18px;
   }
 
   .paper-card-wrap {
     width: 100%;
     max-width: 360px;
+    margin: 0 auto;
   }
-}
+
+  .paper-card {
+    padding: 28px 22px 24px;
+  }
+
+  /* Stickers: full brightness, framed above title & below card */
+  .collage-layer {
+    opacity: 1;
+  }
+
+  .img-2 {
+    width: 135px;
+    top: 7%;
+    left: -12px;
+    transform: rotate(-12deg);
+  }
 
   .img-21-left {
-    width: 95px;
-    top: 12%;
+    width: 90px;
+    top: 10.5%;
     left: 26%;
     transform: rotate(28deg);
   }
 
   .img-3 {
-    width: 135px;
-    top: 9%;
+    width: 125px;
+    top: 7.5%;
     right: -4px;
     transform: rotate(6deg);
   }
 
-  /* Bottom row — fills the empty space below the card */
   .img-10 {
-    width: 86px;
-    bottom: 5%;
+    width: 82px;
+    bottom: 4.5%;
     left: 6%;
     transform: rotate(-10deg);
   }
 
   .img-21-right {
-    width: 105px;
-    bottom: 11%;
+    width: 98px;
+    bottom: 10.5%;
     right: 16%;
     transform: rotate(-6deg);
   }
 
   .img-1 {
-    width: 125px;
+    width: 118px;
     bottom: 2%;
     right: -8px;
     transform: rotate(4deg);
+  }
+
+  /* Stacked notebook */
+  .notebook-spread {
+    grid-template-columns: 1fr;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    margin: 14px auto;
+  }
+
+  .notebook-left {
+    padding: 22px 18px 18px;
+    gap: 12px;
+    border-right: none;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.3);
+  }
+
+  .polaroid-wrap {
+    width: 180px;
+  }
+
+  .polaroid-frame {
+    padding: 8px 8px 18px;
+  }
+
+  .left-caption {
+    font-size: 1.05rem;
+  }
+
+  .spiral-spine {
+    display: none;
+  }
+
+  .notebook-right {
+    padding: 22px 18px 18px;
+    height: auto;
+  }
+
+  .letter-body-wrap {
+    max-height: 55vh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .notebook-right h2#greeting {
+    font-size: 1.65rem;
+  }
+
+  .notebook-right p#message {
+    font-size: 1.15rem;
+    line-height: 1.6;
+  }
+
+  .letter-footer {
+    gap: 8px;
+    padding-top: 12px;
+  }
+
+  .letter-footer .card-btn {
+    flex: 1;
+    padding: 10px 12px;
+    font-size: 0.9rem;
   }
 }
