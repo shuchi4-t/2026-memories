@@ -251,7 +251,7 @@ button {
   color: #1f1b18;
 }
 
-/* Open Spiral Notebook Spread — nearly full screen */
+/* Open Spiral Notebook Spread — nearly full screen (Laptop) */
 .notebook-spread {
   position: relative;
   z-index: 25;
@@ -524,7 +524,9 @@ button {
   z-index: 11;
 }
 
-/* Responsive adjustments */
+/* ============================================
+   MOBILE-ONLY LAYOUT (laptop stays 100% untouched)
+   ============================================ */
 @media (max-width: 900px) {
   .img-2 { width: 150px; top: 8%; left: -4%; }
   .img-21-left { width: 110px; top: 6%; left: 16%; }
@@ -535,20 +537,102 @@ button {
 }
 
 @media (max-width: 780px) {
+  .stage {
+    padding: 16px 14px 24px;
+    min-height: 100dvh;
+    overflow-y: auto;
+  }
+
+  .topbar {
+    font-size: 14px;
+    padding-bottom: 10px;
+  }
+
+  /* Soften stickers so they don't fight with text on small screens */
+  .collage-layer {
+    opacity: 0.45;
+  }
+
+  .center-content {
+    transform: none;
+    padding: 28px 8px;
+  }
+
+  .hero-title {
+    font-size: 2.1rem;
+    margin-top: 0;
+    margin-bottom: 14px;
+  }
+
+  .hero-sub {
+    font-size: 1.05rem;
+    margin-bottom: 18px;
+  }
+
+  .paper-card {
+    padding: 26px 22px 22px;
+  }
+
+  /* Clean stacked notebook */
   .notebook-spread {
     grid-template-columns: 1fr;
+    width: 100%;
     height: auto;
-    min-height: 82vh;
+    min-height: 0;
+    margin: 14px auto;
   }
+
+  .notebook-left {
+    padding: 22px 18px 18px;
+    gap: 12px;
+    border-right: none;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.3);
+  }
+
+  .polaroid-wrap {
+    width: 180px;
+  }
+
+  .polaroid-frame {
+    padding: 8px 8px 18px;
+  }
+
+  .left-caption {
+    font-size: 1.05rem;
+  }
+
   .spiral-spine {
-    height: 18px;
-    background: #2b2522;
-  }
-  .spiral-spine::before {
     display: none;
   }
-  .notebook-page {
-    padding: 28px 22px;
+
+  .notebook-right {
+    padding: 22px 18px 18px;
     height: auto;
+  }
+
+  .letter-body-wrap {
+    max-height: 55vh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .notebook-right h2#greeting {
+    font-size: 1.65rem;
+  }
+
+  .notebook-right p#message {
+    font-size: 1.15rem;
+    line-height: 1.6;
+  }
+
+  .letter-footer {
+    gap: 8px;
+    padding-top: 12px;
+  }
+
+  .letter-footer .card-btn {
+    flex: 1;
+    padding: 10px 12px;
+    font-size: 0.9rem;
   }
 }
