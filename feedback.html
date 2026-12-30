@@ -6,13 +6,14 @@
   <title>Letter Feedback Slip</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Gaegu:wght@400;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
   <style>
     :root {
       --bg: #23181c;
       --card: #f7ebec;
       --card-dark: #e6d1d5;
+      --stub-bg: #f0dde0;
       --ink: #2a1d22;
       --muted: #7e616a;
       --accent: #c45c72;
@@ -28,40 +29,53 @@
 
     body {
       min-height: 100vh;
-      background:
-        radial-gradient(circle at 50% 45%, rgba(64, 41, 49, 0.55) 0%, rgba(28, 18, 22, 0.96) 100%),
-        var(--bg);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 50% 45%, rgba(196, 92, 114, 0.16) 0%, transparent 58%),
+        radial-gradient(rgba(250, 240, 241, 0.08) 1px, transparent 1px);
+      background-size: 100% 100%, 28px 28px;
       color: var(--ink);
       font-family: 'DM Sans', sans-serif;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 24px 16px;
+      padding: 32px 16px;
+      overflow-x: hidden;
+    }
+
+    .topbar-label {
+      font-family: 'Gaegu', cursive;
+      font-size: 1.15rem;
+      letter-spacing: 0.06em;
+      color: rgba(250, 240, 241, 0.65);
+      margin-bottom: 22px;
     }
 
     .deck-wrap {
       width: 100%;
-      max-width: 500px;
+      max-width: 640px;
     }
 
     .progress-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
       color: var(--cream);
       margin-bottom: 10px;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
+      font-family: 'DM Mono', monospace;
     }
 
     .progress-track {
-      height: 8px;
+      height: 7px;
       background: rgba(250, 240, 241, 0.18);
       border-radius: 999px;
       overflow: hidden;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
     }
 
     .progress-fill {
@@ -72,41 +86,107 @@
       transition: width 0.35s ease;
     }
 
-    .card {
+    /* Perforated Ticket Card */
+    .ticket-card {
       position: relative;
+      display: flex;
       background:
         radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.4), transparent 60%),
         var(--card);
       border: 1px solid var(--card-dark);
-      border-radius: 24px;
-      padding: 36px 28px 28px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.52);
-      overflow: hidden;
+      border-radius: 18px;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55);
     }
 
-    .postage {
+    .ticket-main {
+      flex: 1;
+      padding: 36px 30px 28px;
+      min-width: 0;
+    }
+
+    .ticket-stub {
+      position: relative;
+      width: 132px;
+      flex-shrink: 0;
+      background: var(--stub-bg);
+      border-left: 2px dashed rgba(42, 29, 34, 0.28);
+      border-radius: 0 18px 18px 0;
+      padding: 26px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      color: var(--stamp);
+      font-family: 'DM Mono', monospace;
+    }
+
+    /* Semicircular perforation notches */
+    .ticket-stub::before,
+    .ticket-stub::after {
+      content: '';
       position: absolute;
-      top: 18px;
-      right: 18px;
-      width: 58px;
+      left: -12px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--bg);
+    }
+
+    .ticket-stub::before { top: -11px; }
+    .ticket-stub::after { bottom: -11px; }
+
+    .stub-top {
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+
+    .stub-stamp {
+      width: 68px;
       height: 68px;
       border: 2px dashed var(--stamp);
-      border-radius: 8px;
+      border-radius: 50%;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      color: var(--stamp);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      transform: rotate(6deg);
-      opacity: 0.85;
-      background: rgba(166, 61, 85, 0.08);
-      pointer-events: none;
+      transform: rotate(-8deg);
+      background: rgba(166, 61, 85, 0.06);
     }
 
-    .postage span { font-size: 20px; margin-bottom: 2px; }
+    .stub-stamp .star { font-size: 18px; line-height: 1; }
+    .stub-stamp .num { font-size: 12px; font-weight: 500; margin-top: 2px; }
+
+    .stub-bottom {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .stub-vol {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+    }
+
+    .barcode {
+      display: flex;
+      gap: 2px;
+      height: 22px;
+      align-items: stretch;
+      opacity: 0.55;
+    }
+
+    .barcode span {
+      display: block;
+      background: var(--ink);
+      width: 2px;
+    }
+    .barcode span.w2 { width: 4px; }
+    .barcode span.w3 { width: 1px; }
 
     .eyebrow {
       font-size: 11px;
@@ -122,7 +202,6 @@
       font-size: 28px;
       line-height: 1.15;
       margin-bottom: 22px;
-      padding-right: 68px;
       color: var(--ink);
     }
 
@@ -147,12 +226,12 @@
       padding: 13px 15px;
       border: 1px solid rgba(42, 29, 34, 0.35);
       border-radius: 14px;
-      background: rgba(255, 255, 255, 0.45);
+      background: rgba(255, 255, 255, 0.5);
       color: var(--ink);
       font-family: inherit;
       font-size: 15px;
       outline: none;
-      transition: border-color 0.2s;
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
 
     input[type="text"]::placeholder, textarea::placeholder {
@@ -161,6 +240,7 @@
 
     input[type="text"]:focus, textarea:focus {
       border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(196, 92, 114, 0.14);
     }
 
     .btn-col {
@@ -326,9 +406,45 @@
       margin-top: 10px;
       min-height: 16px;
     }
+
+    /* Mobile: fold ticket stub cleanly to bottom */
+    @media (max-width: 600px) {
+      .ticket-card {
+        flex-direction: column;
+      }
+      .ticket-main {
+        padding: 30px 22px 24px;
+      }
+      .ticket-stub {
+        width: 100%;
+        flex-direction: row;
+        border-left: none;
+        border-top: 2px dashed rgba(42, 29, 34, 0.28);
+        border-radius: 0 0 18px 18px;
+        padding: 16px 22px;
+      }
+      .ticket-stub::before {
+        top: -12px;
+        left: -11px;
+      }
+      .ticket-stub::after {
+        top: -12px;
+        bottom: auto;
+        left: auto;
+        right: -11px;
+      }
+      .stub-stamp {
+        width: 52px;
+        height: 52px;
+      }
+      .stub-stamp .star { font-size: 14px; }
+      .stub-stamp .num { font-size: 10px; }
+    }
   </style>
 </head>
 <body>
+  <div class="topbar-label">year-end letter shop</div>
+
   <div class="deck-wrap">
     <div class="progress-row">
       <span id="stepCounter">Card 1 of 6</span>
@@ -338,75 +454,91 @@
       <div class="progress-fill" id="progressFill"></div>
     </div>
 
-    <div class="card">
-      <div class="postage"><span>✦</span>2027</div>
-      <div class="eyebrow">Official Correspondence</div>
-      <h1>Letter Feedback Slip</h1>
+    <div class="ticket-card">
+      <div class="ticket-main">
+        <div class="eyebrow">Official Correspondence</div>
+        <h1>Letter Feedback Slip</h1>
 
-      <form id="feedbackForm" action="https://formspree.io/f/mjyrllbl" method="POST">
-        <!-- Card 1: Name -->
-        <div class="step active" data-step="0">
-          <div class="q-label">First things first — what's your name?</div>
-          <input type="text" id="senderName" name="sender_name" placeholder="Type your name or nickname..." required />
-          <div class="name-warning" id="nameWarning">please enter your name so i know who to blame.</div>
-        </div>
-
-        <!-- Card 2: Q1 -->
-        <div class="step" data-step="1">
-          <div class="q-label">1. Did you cry while reading this?</div>
-          <div class="btn-col">
-            <button type="button" class="choice-btn" data-group="q1" data-value="Yes, I was sobbing uncontrollably">Yes, I was sobbing uncontrollably</button>
-            <button type="button" class="choice-btn" data-group="q1" data-value="Who the hell cries at this?">Who the hell cries at this?</button>
-            <button type="button" class="choice-btn" data-group="q1" data-value="No, I'm not a crybaby">No, I'm not a crybaby</button>
+        <form id="feedbackForm" action="https://formspree.io/f/mjyrllbl" method="POST">
+          <!-- Card 1: Name -->
+          <div class="step active" data-step="0">
+            <div class="q-label">First things first — what's your name?</div>
+            <input type="text" id="senderName" name="sender_name" placeholder="Type your name or nickname..." required />
+            <div class="name-warning" id="nameWarning">please enter your name so i know who to blame.</div>
           </div>
-          <input type="hidden" name="q1_did_you_cry" id="q1Input" value="" />
-          <div class="reaction" id="react-q1"></div>
-        </div>
 
-        <!-- Card 3: Q2 -->
-        <div class="step" data-step="2">
-          <div class="q-label">2. Did I annoy or hurt you at any point in 2026?</div>
-          <div class="btn-row">
-            <button type="button" class="choice-btn" data-group="q2" data-value="Yes" data-msg="sounds like a you problem. now apologize to me.">Yes</button>
-            <button type="button" class="choice-btn" data-group="q2" data-value="No" data-msg="Yeah, I know I'm basically flawless.">No</button>
+          <!-- Card 2: Q1 -->
+          <div class="step" data-step="1">
+            <div class="q-label">1. Did you cry while reading this?</div>
+            <div class="btn-col">
+              <button type="button" class="choice-btn" data-group="q1" data-value="Yes, I was sobbing uncontrollably">Yes, I was sobbing uncontrollably</button>
+              <button type="button" class="choice-btn" data-group="q1" data-value="Who the hell cries at this?">Who the hell cries at this?</button>
+              <button type="button" class="choice-btn" data-group="q1" data-value="No, I'm not a crybaby">No, I'm not a crybaby</button>
+            </div>
+            <input type="hidden" name="q1_did_you_cry" id="q1Input" value="" />
+            <div class="reaction" id="react-q1"></div>
           </div>
-          <input type="hidden" name="q2_annoy_or_hurt_2026" id="q2Input" value="" />
-          <div class="reaction" id="react-q2"></div>
-        </div>
 
-        <!-- Card 4: Q3 -->
-        <div class="step" data-step="3">
-          <div class="q-label">3. How much importance did I hold in your life in 2026?</div>
-          <textarea name="q3_importance_2026" id="q3Notes" rows="3" placeholder="e.g., percentage, ranking like 'top 2', or a short note..."></textarea>
-        </div>
-
-        <!-- Card 5: Q4 -->
-        <div class="step" data-step="4">
-          <div class="q-label">4. One thing you want to do together in 2027:</div>
-          <input type="text" name="q4_2027_plan" id="q4Input" placeholder="Write it down..." />
-        </div>
-
-        <!-- Card 6: Q5 -->
-        <div class="step" data-step="5">
-          <div class="q-label">5. How would you rate this letter?</div>
-          <div class="stars" id="starContainer">
-            <button type="button" class="star-btn" data-star="1">★</button>
-            <button type="button" class="star-btn" data-star="2">★</button>
-            <button type="button" class="star-btn" data-star="3">★</button>
-            <button type="button" class="star-btn" data-star="4">★</button>
-            <button type="button" class="star-btn" data-star="5">★</button>
+          <!-- Card 3: Q2 -->
+          <div class="step" data-step="2">
+            <div class="q-label">2. Did I annoy or hurt you at any point in 2026?</div>
+            <div class="btn-row">
+              <button type="button" class="choice-btn" data-group="q2" data-value="Yes" data-msg="sounds like a you problem. now apologize to me.">Yes</button>
+              <button type="button" class="choice-btn" data-group="q2" data-value="No" data-msg="Yeah, I know I'm basically flawless.">No</button>
+            </div>
+            <input type="hidden" name="q2_annoy_or_hurt_2026" id="q2Input" value="" />
+            <div class="reaction" id="react-q2"></div>
           </div>
-          <input type="hidden" name="q5_rating" id="q5Input" value="" />
-          <div class="reaction" id="react-q5"></div>
-          <div class="status-note" id="statusNote"></div>
-        </div>
 
-        <div class="nav-row">
-          <button type="button" class="nav-btn" id="backBtn" disabled>← Back</button>
-          <button type="button" class="nav-btn primary" id="nextBtn">Next →</button>
-          <button type="submit" class="nav-btn primary" id="submitBtn" style="display: none;">Stamp &amp; Submit</button>
+          <!-- Card 4: Q3 -->
+          <div class="step" data-step="3">
+            <div class="q-label">3. How much importance did I hold in your life in 2026?</div>
+            <textarea name="q3_importance_2026" id="q3Notes" rows="3" placeholder="e.g., percentage, ranking like 'top 2', or a short note..."></textarea>
+          </div>
+
+          <!-- Card 5: Q4 -->
+          <div class="step" data-step="4">
+            <div class="q-label">4. One thing you want to do together in 2027:</div>
+            <input type="text" name="q4_2027_plan" id="q4Input" placeholder="Write it down..." />
+          </div>
+
+          <!-- Card 6: Q5 -->
+          <div class="step" data-step="5">
+            <div class="q-label">5. How would you rate this letter?</div>
+            <div class="stars" id="starContainer">
+              <button type="button" class="star-btn" data-star="1">★</button>
+              <button type="button" class="star-btn" data-star="2">★</button>
+              <button type="button" class="star-btn" data-star="3">★</button>
+              <button type="button" class="star-btn" data-star="4">★</button>
+              <button type="button" class="star-btn" data-star="5">★</button>
+            </div>
+            <input type="hidden" name="q5_rating" id="q5Input" value="" />
+            <div class="reaction" id="react-q5"></div>
+            <div class="status-note" id="statusNote"></div>
+          </div>
+
+          <div class="nav-row">
+            <button type="button" class="nav-btn" id="backBtn" disabled>← Back</button>
+            <button type="button" class="nav-btn primary" id="nextBtn">Next →</button>
+            <button type="submit" class="nav-btn primary" id="submitBtn" style="display: none;">Stamp &amp; Submit</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Perforated Right Stub -->
+      <aside class="ticket-stub" aria-hidden="true">
+        <div class="stub-top">Admit<br />One</div>
+        <div class="stub-stamp">
+          <span class="star">✦</span>
+          <span class="num" id="stubCounter">01/06</span>
         </div>
-      </form>
+        <div class="stub-bottom">
+          <span class="stub-vol">26 → 27</span>
+          <div class="barcode">
+            <span></span><span class="w2"></span><span></span><span class="w3"></span><span></span><span class="w2"></span><span></span><span class="w3"></span><span class="w2"></span><span></span>
+          </div>
+        </div>
+      </aside>
     </div>
   </div>
 
@@ -424,6 +556,7 @@
     const nextBtn = document.getElementById('nextBtn');
     const submitBtn = document.getElementById('submitBtn');
     const stepCounter = document.getElementById('stepCounter');
+    const stubCounter = document.getElementById('stubCounter');
     const progressFill = document.getElementById('progressFill');
     const form = document.getElementById('feedbackForm');
     const doneModal = document.getElementById('doneModal');
@@ -435,6 +568,7 @@
     function updateDeck() {
       steps.forEach((s, i) => s.classList.toggle('active', i === current));
       stepCounter.textContent = `Card ${current + 1} of ${steps.length}`;
+      stubCounter.textContent = `0${current + 1}/0${steps.length}`;
       progressFill.style.width = `${((current + 1) / steps.length) * 100}%`;
       backBtn.disabled = current === 0;
       const isLast = current === steps.length - 1;
