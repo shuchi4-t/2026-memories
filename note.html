@@ -9,23 +9,27 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #231815;           /* Java Brown */
-      --card: #F5EFC6;         /* Transparent Yellow */
-      --ink: #231815;          /* Java Brown */
-      --muted: #4A2E27;        /* Potting Soil */
-      --accent: #4D0E12;       /* Sceptre Red */
-      --accent-hover: #36090C;
-      --accent-soft: rgba(77, 14, 18, 0.12);
-      --border: #A5BCD6;       /* Cerulean Blue */
-      --cream: #F5EFC6;        /* Transparent Yellow */
+      --bg-dark: #191614;
+      --ink-cream: #efe6d8;
+      --ink-pink: #df8290;
+      --paper: #e6d7c1;
+      --paper-dark: #d8c5aa;
+      --ink-dark: #1f1b18;
+      --btn-bg: #1a1715;
+      --btn-hover: #2c2623;
+      --muted: #6f5f53;
+      --error: #a63446;
+      --border: rgba(31, 27, 24, 0.35);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       min-height: 100vh;
-      background: var(--bg);
-      color: var(--ink);
+      background:
+        radial-gradient(circle at 50% 45%, rgba(48, 41, 37, 0.55) 0%, rgba(20, 17, 15, 0.96) 100%),
+        var(--bg-dark);
+      color: var(--ink-dark);
       font-family: 'DM Sans', sans-serif;
       display: flex;
       align-items: center;
@@ -40,11 +44,13 @@
 
     .card {
       position: relative;
-      background: var(--card);
-      border: 2px solid var(--border);
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.25), transparent 60%),
+        var(--paper);
+      border: 1px solid var(--paper-dark);
       border-radius: 24px;
       padding: 36px 28px 28px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.52);
     }
 
     .eyebrow {
@@ -52,7 +58,7 @@
       font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--accent);
+      color: var(--ink-pink);
       margin-bottom: 6px;
     }
 
@@ -61,7 +67,7 @@
       font-size: 28px;
       line-height: 1.15;
       margin-bottom: 8px;
-      color: var(--ink);
+      color: var(--ink-dark);
     }
 
     .sub {
@@ -74,10 +80,10 @@
     input[type="text"], textarea {
       width: 100%;
       padding: 13px 15px;
-      border: 2px solid var(--border);
+      border: 1px solid rgba(31, 27, 24, 0.45);
       border-radius: 14px;
-      background: #FFFDF7;
-      color: var(--ink);
+      background: rgba(255, 255, 255, 0.35);
+      color: var(--ink-dark);
       font-family: inherit;
       font-size: 15px;
       outline: none;
@@ -85,13 +91,17 @@
       transition: border-color 0.2s;
     }
 
+    input[type="text"]::placeholder, textarea::placeholder {
+      color: rgba(31, 27, 24, 0.55);
+    }
+
     input[type="text"]:focus, textarea:focus {
-      border-color: var(--accent);
+      border-color: var(--ink-pink);
     }
 
     .status {
       font-size: 13px;
-      color: var(--accent);
+      color: var(--error);
       margin-bottom: 12px;
       min-height: 18px;
     }
@@ -114,26 +124,25 @@
       font-weight: 700;
       cursor: pointer;
       text-decoration: none;
-      border: 2px solid var(--border);
+      border: 1px solid rgba(31, 27, 24, 0.45);
       background: transparent;
-      color: var(--ink);
+      color: var(--ink-dark);
       transition: all 0.2s;
     }
 
     .btn:hover {
-      background: var(--accent-soft);
-      border-color: var(--accent);
+      background: rgba(31, 27, 24, 0.08);
     }
 
     .btn.primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: var(--cream);
+      background: var(--btn-bg);
+      border-color: var(--btn-bg);
+      color: var(--ink-cream);
     }
 
     .btn.primary:hover {
-      background: var(--accent-hover);
-      border-color: var(--accent-hover);
+      background: var(--btn-hover);
+      border-color: var(--btn-hover);
     }
   </style>
 </head>
@@ -145,7 +154,7 @@
       <p class="sub">(optional &mdash; you don't really have to do it if you don't want to.)</p>
 
       <form id="noteForm" action="https://formspree.io/f/mjyrllbl" method="POST">
-        <input type="text" name="note_sender_name" placeholder="Your name (optional)..." />
+        <input type="text" name="note_sender_name" placeholder="Your name..." />
         <textarea name="personal_note" id="noteText" rows="5" placeholder="write anything you want here..."></textarea>
         <div class="status" id="statusNote"></div>
 
@@ -166,7 +175,6 @@
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
 
-      // If they left it blank, just move on to feedback.html
       if (!noteText.value.trim()) {
         window.location.href = 'feedback.html';
         return;
