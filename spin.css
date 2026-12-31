@@ -1,0 +1,385 @@
+:root {
+  --bg: #261813;
+  --bg-deep: #1b100c;
+  --cream: #f5ebd8;
+  --parchment: #efe1c6;
+  --parchment-dark: #dcc8a4;
+  --dusty-pink: #dfb6b2;
+  --gold: #c9a35b;
+  --gold-bright: #e6c67c;
+  --ink: #2c1d18;
+  --ink-muted: #6e5548;
+  --border: rgba(201, 163, 91, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 20% 15%, rgba(201, 163, 91, 0.08), transparent 40%),
+    radial-gradient(circle at 80% 80%, rgba(223, 182, 178, 0.06), transparent 45%),
+    var(--bg);
+  color: var(--cream);
+  font-family: 'Nunito', sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+
+.booth-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px clamp(16px, 5vw, 48px);
+  font-size: 0.82rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border-bottom: 1px solid rgba(201, 163, 91, 0.16);
+}
+
+.booth-nav a {
+  color: var(--dusty-pink);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.booth-nav a:hover {
+  color: var(--gold-bright);
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.mute-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--cream);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-family: inherit;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.mute-btn:hover {
+  border-color: var(--gold-bright);
+  color: var(--gold-bright);
+}
+
+.booth-main {
+  flex: 1;
+  width: min(920px, 92vw);
+  margin: 0 auto;
+  padding: clamp(32px, 6vw, 68px) 0 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.kicker {
+  margin: 0 0 10px;
+  font-size: 0.75rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.title {
+  margin: 0 0 40px;
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(2.6rem, 6vw, 4.4rem);
+  color: var(--dusty-pink);
+  line-height: 1.05;
+}
+
+/* Celestial Wheel */
+.wheel-stage {
+  position: relative;
+  width: min(330px, 82vw);
+  height: min(330px, 82vw);
+  margin-bottom: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wheel-pointer {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 11px solid transparent;
+  border-right: 11px solid transparent;
+  border-top: 20px solid var(--gold-bright);
+  z-index: 5;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.5));
+}
+
+.wheel-svg {
+  width: 100%;
+  height: 100%;
+  transition: transform 4.2s cubic-bezier(0.17, 0.89, 0.22, 1);
+  filter: drop-shadow(0 20px 45px rgba(0, 0, 0, 0.55));
+}
+
+.wheel-center-star {
+  position: absolute;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #f1d795, #a9823c);
+  color: var(--bg-deep);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  border: 2px solid var(--bg-deep);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+  z-index: 4;
+  pointer-events: none;
+}
+
+.spin-btn {
+  background: linear-gradient(180deg, var(--gold-bright), var(--gold));
+  color: var(--bg-deep);
+  border: none;
+  border-radius: 999px;
+  padding: 14px 36px;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.spin-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.spin-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* Fortune Card */
+.result-wrap {
+  width: min(560px, 94vw);
+  margin-top: 44px;
+  animation: revealCard 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hidden {
+  display: none !important;
+}
+
+@keyframes revealCard {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.card-eyebrow {
+  margin: 0 0 12px;
+  font-size: 0.72rem;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.fortune-card {
+  background:
+    radial-gradient(circle at 15% 10%, rgba(255, 255, 255, 0.4), transparent 55%),
+    var(--parchment);
+  color: var(--ink);
+  border-radius: 6px;
+  padding: 36px 30px 28px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(44, 29, 24, 0.14);
+  position: relative;
+}
+
+.fortune-card.golden {
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255, 245, 200, 0.9), transparent 60%),
+    linear-gradient(145deg, #f3e1a9, #d4ad5a);
+  border: 2px solid #9e7628;
+  box-shadow: 0 24px 70px rgba(230, 198, 124, 0.28);
+  animation: goldenGlow 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes goldenGlow {
+  from {
+    box-shadow: 0 20px 55px rgba(230, 198, 124, 0.22);
+  }
+  to {
+    box-shadow: 0 24px 75px rgba(230, 198, 124, 0.45);
+  }
+}
+
+.fortune-no {
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin: 0 0 8px;
+}
+
+.chaos-badge {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #4b2d4d;
+  color: #f3dcf5;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.fortune-category {
+  margin: 0 0 18px;
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 1.55rem;
+  color: var(--ink);
+}
+
+.fortune-text {
+  margin: 0 0 26px;
+  font-size: 1.15rem;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.lucky-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  border-top: 1px solid rgba(44, 29, 24, 0.18);
+  padding-top: 18px;
+}
+
+.lucky-label {
+  display: block;
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 4px;
+}
+
+.lucky-val {
+  font-family: 'Fraunces', serif;
+  font-size: 1.05rem;
+  color: var(--ink);
+}
+
+.card-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.action-btn {
+  background: rgba(245, 235, 216, 0.08);
+  color: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-family: inherit;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.action-btn:hover {
+  background: rgba(201, 163, 91, 0.18);
+  border-color: var(--gold-bright);
+}
+
+.card-footnote {
+  margin: 14px 0 0;
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(245, 235, 216, 0.55);
+}
+
+/* Saved Collection Page */
+.saved-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 22px;
+  margin-top: 16px;
+  text-align: center;
+}
+
+.saved-grid .fortune-card {
+  padding: 26px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.saved-grid .fortune-category {
+  font-size: 1.25rem;
+}
+
+.saved-grid .fortune-text {
+  font-size: 1rem;
+  margin-bottom: 18px;
+}
+
+.saved-card-actions {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.saved-mini-btn {
+  background: rgba(44, 29, 24, 0.08);
+  border: 1px solid rgba(44, 29, 24, 0.22);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-family: inherit;
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+
+.saved-mini-btn:hover {
+  background: rgba(44, 29, 24, 0.16);
+}
+
+.empty-state {
+  margin-top: 24px;
+  color: rgba(245, 235, 216, 0.7);
+  font-size: 1rem;
+}

@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spin the Stars — Fortune Booth</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&family=Nunito:wght@400;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="spin.css" />
+</head>
+<body>
+  <nav class="booth-nav" aria-label="Booth navigation">
+    <a href="index.html">&larr; scrapbook</a>
+    <div class="nav-right">
+      <a href="saved.html">saved fortunes &#10022;</a>
+      <button type="button" class="mute-btn" id="muteBtn">sound: on</button>
+    </div>
+  </nav>
+
+  <main class="booth-main">
+    <p class="kicker">&#10022; pick a little destiny &#10022;</p>
+    <h1 class="title">spin the stars</h1>
+
+    <div class="wheel-stage">
+      <div class="wheel-pointer" aria-hidden="true"></div>
+      <svg class="wheel-svg" id="wheelSvg" viewBox="0 0 320 320" aria-hidden="true">
+        <circle cx="160" cy="160" r="154" fill="#1e120e" stroke="#c9a35b" stroke-width="2" />
+        <circle cx="160" cy="160" r="142" fill="none" stroke="#c9a35b" stroke-width="1" stroke-dasharray="4 6" opacity="0.7" />
+        <circle cx="160" cy="160" r="102" fill="none" stroke="#dfb6b2" stroke-width="1" opacity="0.4" />
+        <!-- 5 category dividers -->
+        <g stroke="#c9a35b" stroke-width="1.2" opacity="0.65">
+          <line x1="160" y1="160" x2="160" y2="18" />
+          <line x1="160" y1="160" x2="295" y2="116" />
+          <line x1="160" y1="160" x2="243" y2="275" />
+          <line x1="160" y1="160" x2="77" y2="275" />
+          <line x1="160" y1="160" x2="25" y2="116" />
+        </g>
+        <!-- Stars around the rim -->
+        <g fill="#e6c67c" font-size="14" text-anchor="middle" dominant-baseline="central">
+          <text x="160" y="42">✦</text>
+          <text x="272" y="124">✦</text>
+          <text x="230" y="255">✦</text>
+          <text x="90" y="255">✦</text>
+          <text x="48" y="124">✦</text>
+        </g>
+        <g fill="#dfb6b2" font-size="10" text-anchor="middle" dominant-baseline="central" font-family="Nunito, sans-serif" letter-spacing="1.5">
+          <text x="220" y="76">FRIENDS</text>
+          <text x="264" y="192">LOVE</text>
+          <text x="160" y="280">LUCK</text>
+          <text x="58" y="192">CHAOS</text>
+          <text x="102" y="76">KIND</text>
+        </g>
+      </svg>
+      <div class="wheel-center-star" aria-hidden="true">&#10022;</div>
+    </div>
+
+    <button type="button" class="spin-btn" id="spinBtn">spin the stars</button>
+
+    <section class="result-wrap hidden" id="resultWrap" aria-live="polite">
+      <p class="card-eyebrow" id="cardEyebrow">&#10022; your stars have landed &#10022;</p>
+
+      <article class="fortune-card" id="fortuneCard">
+        <p class="fortune-no" id="fortuneNo">FORTUNE NO. 001</p>
+        <span class="chaos-badge hidden" id="chaosBadge">Unnecessarily dramatic</span>
+        <h2 class="fortune-category" id="fortuneCategory"></h2>
+        <p class="fortune-text" id="fortuneText"></p>
+
+        <div class="lucky-row">
+          <div>
+            <span class="lucky-label">number</span>
+            <span class="lucky-val" id="luckyNumber">07</span>
+          </div>
+          <div>
+            <span class="lucky-label">colour</span>
+            <span class="lucky-val" id="luckyColour">Blush</span>
+          </div>
+          <div>
+            <span class="lucky-label">symbol</span>
+            <span class="lucky-val" id="luckySymbol">✦</span>
+          </div>
+        </div>
+      </article>
+
+      <div class="card-actions">
+        <button type="button" class="action-btn" id="saveBtn">♡ Save fortune</button>
+        <button type="button" class="action-btn" id="copyBtn">Copy</button>
+        <button type="button" class="action-btn" id="downloadBtn">Download card</button>
+      </div>
+      <p class="card-footnote" id="cardFootnote">the stars are just having a little fun.</p>
+    </section>
+  </main>
+
+  <script>
+    const REGULAR_FORTUNES = [
+      // Friendship
+      { id: "f1", category: "A little friendship fortune", text: "Someone is incredibly lucky to call you their friend." },
+      { id: "f2", category: "A little friendship fortune", text: "Your next favourite memory is probably going to involve your favourite people." },
+      { id: "f3", category: "A little friendship fortune", text: "A random conversation will turn into a core memory." },
+      { id: "f4", category: "A little friendship fortune", text: "Someone misses you. Text them first." },
+      { id: "f5", category: "A little friendship fortune", text: "Your people are your kind of magic." },
+      { id: "f6", category: "A little friendship fortune", text: "One friendship is going to give you a story you'll tell forever." },
+      // Love
+      { id: "l1", category: "A little love fortune", text: "Someone thinks about you more than you realise." },
+      { id: "l2", category: "A little love fortune", text: "A little unexpected affection is coming your way." },
+      { id: "l3", category: "A little love fortune", text: "You deserve a love that feels like home." },
+      { id: "l4", category: "A little love fortune", text: "Someone's smile might be your favourite thing tomorrow." },
+      { id: "l5", category: "A little love fortune", text: "The right people won't make you question your worth." },
+      { id: "l6", category: "A little love fortune", text: "A sweet little moment is closer than you think." },
+      // Luck
+      { id: "k1", category: "A little luck fortune", text: "Your lucky number is 7. Don't ask why." },
+      { id: "k2", category: "A little luck fortune", text: "Say yes to something you've been putting off." },
+      { id: "k3", category: "A little luck fortune", text: "A pleasant surprise is waiting somewhere in your week." },
+      { id: "k4", category: "A little luck fortune", text: "Today is a good day to take a tiny chance." },
+      { id: "k5", category: "A little luck fortune", text: "Your next lucky moment might look like a coincidence." },
+      { id: "k6", category: "A little luck fortune", text: "Something you've been hoping for deserves a little more patience." },
+      // Chaos
+      { id: "c1", category: "A little chaos fortune", isChaos: true, text: "Stop stalking. They're not going to appear through your screen." },
+      { id: "c2", category: "A little chaos fortune", isChaos: true, text: "Your future looks suspiciously like ordering food." },
+      { id: "c3", category: "A little chaos fortune", isChaos: true, text: "The universe recommends taking a nap." },
+      { id: "c4", category: "A little chaos fortune", isChaos: true, text: "You will soon make a decision with absolutely no research." },
+      { id: "c5", category: "A little chaos fortune", isChaos: true, text: "Your enemies are probably having a worse hair day." },
+      { id: "c6", category: "A little chaos fortune", isChaos: true, text: "A questionable financial decision is calling. Ignore it. Please." },
+      // Unexpected compliments
+      { id: "u1", category: "An unexpected compliment", text: "You have the kind of energy people remember." },
+      { id: "u2", category: "An unexpected compliment", text: "Your laugh deserves its own soundtrack." },
+      { id: "u3", category: "An unexpected compliment", text: "You make ordinary places feel special." },
+      { id: "u4", category: "An unexpected compliment", text: "You are somebody's favourite part of the day." },
+      { id: "u5", category: "An unexpected compliment", text: "You have no idea how lovely you are." },
+      { id: "u6", category: "An unexpected compliment", text: "You're a pretty cool person. That's the fortune. That's it." }
+    ];
+
+    const GOLDEN_FORTUNES = [
+      { id: "g1", text: "A financially unstable pigeon has chosen you as its emergency contact." },
+      { id: "g2", text: "Your left sock knows something you don't. Do not investigate." },
+      { id: "g3", text: "Three raccoons have discussed your future. They are cautiously optimistic." },
+      { id: "g4", text: "You will soon receive a sign from the universe. It will probably be a mosquito." },
+      { id: "g5", text: "A potato somewhere is living a better life than you. Be happy for it." },
+      { id: "g6", text: "Your aura smells like unpaid assignments and strawberry milk." },
+      { id: "g7", text: "An extremely confused duck is rooting for you." },
+      { id: "g8", text: "You have been selected by the council of silly little creatures." },
+      { id: "g9", text: "Mercury is in retrograde. Blame your bad decisions on that." },
+      { id: "g10", text: "Congratulations. You have unlocked absolutely nothing. Enjoy." },
+      { id: "g11", text: "A council of 7 frogs has reviewed your application. You have been approved for absolutely no reason.", note: "please do not question the frogs." }
+    ];
+
+    const LUCKY_COLOURS = ["Blush", "Antique Gold", "Cream", "Plum", "Sage", "Pearl", "Cocoa", "Dusty Rose"];
+    const LUCKY_SYMBOLS = ["✦", "☾", "✧", "⋆", "♡", "☼", "⟡"];
+    const STORAGE_KEY = "spinTheStarsSaved";
+
+    let currentRotation = 0;
+    let isSpinning = false;
+    let isMuted = false;
+    let lastFortuneId = sessionStorage.getItem("lastFortuneId") || null;
+    let currentResult = null;
+    let audioCtx = null;
+
+    const wheelSvg = document.getElementById("wheelSvg");
+    const spinBtn = document.getElementById("spinBtn");
+    const muteBtn = document.getElementById("muteBtn");
+    const resultWrap = document.getElementById("resultWrap");
+    const fortuneCard = document.getElementById("fortuneCard");
+    const cardEyebrow = document.getElementById("cardEyebrow");
+    const fortuneNo = document.getElementById("fortuneNo");
+    const chaosBadge = document.getElementById("chaosBadge");
+    const fortuneCategory = document.getElementById("fortuneCategory");
+    const fortuneText = document.getElementById("fortuneText");
+    const luckyNumber = document.getElementById("luckyNumber");
+    const luckyColour = document.getElementById("luckyColour");
+    const luckySymbol = document.getElementById("luckySymbol");
+    const cardFootnote = document.getElementById("cardFootnote");
+    const saveBtn = document.getElementById("saveBtn");
+    const copyBtn = document.getElementById("copyBtn");
+    const downloadBtn = document.getElementById("downloadBtn");
+
+    function playChime(isGolden) {
+      if (isMuted) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const notes = isGolden ? [523.25, 659.25, 783.99, 1046.5] : [392.0, 493.88, 587.33];
+        notes.forEach((freq, i) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = isGolden ? "triangle" : "sine";
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.08, audioCtx.currentTime + i * 0.11);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + i * 0.11 + 0.45);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(audioCtx.currentTime + i * 0.11);
+          osc.stop(audioCtx.currentTime + i * 0.11 + 0.5);
+        });
+      } catch (e) {}
+    }
+
+    function pickFortune() {
+      const isGolden = Math.random() < 0.05;
+      const pool = isGolden ? GOLDEN_FORTUNES : REGULAR_FORTUNES;
+      let chosen;
+      do {
+        chosen = pool[Math.floor(Math.random() * pool.length)];
+      } while (pool.length > 1 && chosen.id === lastFortuneId);
+
+      lastFortuneId = chosen.id;
+      sessionStorage.setItem("lastFortuneId", chosen.id);
+
+      const num = String(Math.floor(Math.random() * 99) + 1).padStart(2, "0");
+      const colour = LUCKY_COLOURS[Math.floor(Math.random() * LUCKY_COLOURS.length)];
+      const symbol = LUCKY_SYMBOLS[Math.floor(Math.random() * LUCKY_SYMBOLS.length)];
+      const cardNo = String(Math.floor(Math.random() * 89) + 10).padStart(3, "0");
+
+      return {
+        uid: `${chosen.id}-${Date.now()}`,
+        isGolden,
+        isChaos: Boolean(chosen.isChaos),
+        cardNo,
+        category: isGolden ? "THE UNIVERSE HAS SPOKEN." : chosen.category,
+        text: chosen.text,
+        note: chosen.note || (isGolden ? "golden star rare reveal." : "the stars are just having a little fun."),
+        number: num,
+        colour,
+        symbol
+      };
+    }
+
+    function renderResult(res) {
+      currentResult = res;
+      fortuneCard.classList.toggle("golden", res.isGolden);
+      cardEyebrow.textContent = res.isGolden ? "✦ GOLDEN STAR UNLOCKED ✦" : "✦ YOUR STARS HAVE LANDED ✦";
+      fortuneNo.textContent = res.isGolden ? "RARE · 5% CHANCE" : `FORTUNE NO. ${res.cardNo}`;
+      chaosBadge.classList.toggle("hidden", !res.isChaos);
+      fortuneCategory.textContent = res.category;
+      fortuneText.textContent = `"${res.text}"`;
+      luckyNumber.textContent = res.number;
+      luckyColour.textContent = res.colour;
+      luckySymbol.textContent = res.symbol;
+      cardFootnote.textContent = res.note;
+      saveBtn.textContent = "♡ Save fortune";
+
+      resultWrap.classList.remove("hidden");
+      resultWrap.style.animation = "none";
+      void resultWrap.offsetWidth;
+      resultWrap.style.animation = "";
+      playChime(res.isGolden);
+    }
+
+    spinBtn.addEventListener("click", () => {
+      if (isSpinning) return;
+      isSpinning = true;
+      spinBtn.disabled = true;
+      spinBtn.textContent = "spinning...";
+      const extraSpins = 1440 + Math.floor(Math.random() * 720);
+      currentRotation += extraSpins;
+      wheelSvg.style.transform = `rotate(${currentRotation}deg)`;
+
+      setTimeout(() => {
+        const result = pickFortune();
+        renderResult(result);
+        isSpinning = false;
+        spinBtn.disabled = false;
+        spinBtn.textContent = "spin again";
+      }, 4250);
+    });
+
+    muteBtn.addEventListener("click", () => {
+      isMuted = !isMuted;
+      muteBtn.textContent = isMuted ? "sound: off" : "sound: on";
+    });
+
+    saveBtn.addEventListener("click", () => {
+      if (!currentResult) return;
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      if (!saved.some((item) => item.text === currentResult.text)) {
+        saved.unshift(currentResult);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+      }
+      saveBtn.textContent = "✓ Saved";
+    });
+
+    copyBtn.addEventListener("click", async () => {
+      if (!currentResult) return;
+      const payload = `"${currentResult.text}"\n— ${currentResult.category}\nLucky no: ${currentResult.number} | Colour: ${currentResult.colour} | Symbol: ${currentResult.symbol}`;
+      try {
+        await navigator.clipboard.writeText(payload);
+        copyBtn.textContent = "Copied!";
+        setTimeout(() => { copyBtn.textContent = "Copy"; }, 1400);
+      } catch (e) {}
+    });
+
+    downloadBtn.addEventListener("click", () => {
+      if (!currentResult) return;
+      const canvas = document.createElement("canvas");
+      canvas.width = 900;
+      canvas.height = 560;
+      const ctx = canvas.getContext("2d");
+
+      ctx.fillStyle = currentResult.isGolden ? "#e6c67c" : "#efe1c6";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.strokeStyle = "#2c1d18";
+      ctx.lineWidth = 6;
+      ctx.strokeRect(24, 24, canvas.width - 48, canvas.height - 48);
+
+      ctx.fillStyle = "#6e5548";
+      ctx.font = "600 18px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(currentResult.isGolden ? "GOLDEN STAR UNLOCKED" : `FORTUNE NO. ${currentResult.cardNo}`, 450, 86);
+
+      ctx.fillStyle = "#2c1d18";
+      ctx.font = "italic 600 38px Georgia, serif";
+      ctx.fillText(currentResult.category, 450, 148);
+
+      ctx.font = "400 28px Georgia, serif";
+      const words = `"${currentResult.text}"`.split(" ");
+      let line = "";
+      let y = 240;
+      for (const word of words) {
+        const test = line ? `${line} ${word}` : word;
+        if (ctx.measureText(test).width > 720) {
+          ctx.fillText(line, 450, y);
+          line = word;
+          y += 40;
+        } else {
+          line = test;
+        }
+      }
+      if (line) ctx.fillText(line, 450, y);
+
+      ctx.fillStyle = "#6e5548";
+      ctx.font = "600 18px sans-serif";
+      ctx.fillText(`NUMBER: ${currentResult.number}   •   COLOUR: ${currentResult.colour}   •   SYMBOL: ${currentResult.symbol}`, 450, 470);
+
+      const link = document.createElement("a");
+      link.download = `spin-the-stars-${currentResult.number}.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+    });
+  </script>
+</body>
+</html>
